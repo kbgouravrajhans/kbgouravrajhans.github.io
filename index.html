@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gourav.os · Gourav Rajhans</title>
 <meta name="description" content="K B Gourav Rajhans: operations person who codes. Plant dashboards at AB InBev, apps in React Native and TypeScript, NIT Bhopal. Open to Business Analyst, Operations / Supply Chain Analyst and Forward Deployed Engineer roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kbgouravrajhans.github.io/">
 <meta property="og:title" content="gourav.os · Gourav Rajhans">
-<meta property="og:description" content="Hi, I'm Gourav. I turn messy plant data into decisions.">
-<meta property="og:image" content="assets/me_cutout.png?v=3">
+<meta property="og:description" content="Operations person who codes. I turn messy plant data into decisions. Open to Business Analyst, Ops / Supply Chain Analyst and Forward Deployed Engineer roles.">
+<meta property="og:image" content="https://kbgouravrajhans.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6b8f71">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,12 +377,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     const fixed = {
       hello: [270, 40],
       me:    [W - ww - m - 20, 24],
-      stats: [W - ww - m, Math.min(400, H - 260)]
+      stats: [W - ww - m, wins.me && !wins.me.el.hidden ? wins.me.el.offsetTop + wins.me.el.offsetHeight + 24 : Math.min(400, H - 260)]
     }[id];
     let x, y;
     if (fixed) [x, y] = fixed;
     else { x = Math.min(W - ww - 20, 300 + cascade * 34); y = 40 + cascade * 30; cascade = (cascade + 1) % 7; }
     w.style.left = Math.max(262, x) + 'px'; w.style.top = Math.max(8, y) + 'px';
+    if (id === 'stats') w.style.maxHeight = Math.max(120, innerHeight - 74 - Math.max(8, y) - 12) + 'px';
   };
 
   const drag = (w, handle) => {
@@ -434,6 +440,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     if (e.key === 'Escape') { const top = Object.values(wins).filter(o => !o.el.hidden).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; if (top) top.el.querySelector('[data-act=close]').click(); }
   });
 
+  // re-lay out when the window crosses the phone/desktop line (resize, rotate, late-sized frames)
+  matchMedia('(max-width:1100px)').addEventListener('change', e => {
+    if (e.matches) return;                       // stacked CSS handles narrow screens
+    cascade = 0;
+    ['me', 'stats', 'hello'].concat(Object.keys(wins).filter(k => !['me', 'stats', 'hello'].includes(k)))
+      .forEach(id => { if (wins[id]) { if (id !== 'hello' && id !== 'stats') wins[id].el.style.width = (document.querySelector(`.tmpl [data-win="${id}"]`).dataset.w || 520) + 'px'; place(id, wins[id].el); } });
+    if (wins.hello) focus(wins.hello.el);
+  });
   // boot: open the welcome windows
   (mobile() ? ['hello', 'me', 'stats', 'projects'] : ['me', 'stats', 'hello']).forEach(id => open(id, true));
 
