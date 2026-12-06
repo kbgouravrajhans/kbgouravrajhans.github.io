@@ -1,417 +1,447 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Gourav Rajhans</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gourav.os · Gourav Rajhans</title>
+<meta name="description" content="K B Gourav Rajhans: operations person who codes. Plant dashboards at AB InBev, apps in React Native and TypeScript, NIT Bhopal. Open to Business Analyst, Operations / Supply Chain Analyst and Forward Deployed Engineer roles.">
+<meta property="og:title" content="gourav.os · Gourav Rajhans">
+<meta property="og:description" content="Hi, I'm Gourav. I turn messy plant data into decisions.">
+<meta property="og:image" content="assets/me_cutout.png?v=3">
+<meta name="theme-color" content="#6b8f71">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* Layout: a shift log. Left rail holds line codes and dates, right column holds the entry. Amber is the only accent. */
-:root{
-  --bg:#13110d; --panel:#1b1813; --line:#2e2a22; --fg:#ece6da; --muted:#a39a88; --amber:#f2a516; --amber-ink:#13110d;
-  --display:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
+:root{--desk:#6b8f71;--dot:#5d8063;--paper:#f4f1e8;--ink:#111;--yellow:#f2c94c;--red:#d9452f;--blue:#3d63c9;--mute:#5f5b52;--px:"VT323",monospace;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--mono);font-size:14px;line-height:1.55;color:var(--ink);background:var(--desk);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:6px 6px;overflow:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--yellow)}
+
+/* menu bar */
+.bar{position:fixed;top:0;left:0;right:0;height:34px;z-index:1000;background:#e8e4d8;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:4px;padding:0 10px;font-weight:600}
+.bar .logo{margin-right:12px}
+.bar button,.bar a{padding:4px 10px;text-decoration:none;color:var(--ink)}
+.bar button:hover,.bar a:hover{background:var(--ink);color:var(--paper)}
+.bar .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.bar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fa84f;margin-right:6px;animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* desktop + icons */
+.desk{position:fixed;inset:34px 0 40px 0}
+.icons{position:absolute;left:14px;top:18px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,96px);gap:4px 6px}
+.ic{width:112px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:12.5px;text-align:center;text-shadow:1px 1px 0 var(--ink);padding:6px 2px;line-height:1.25;word-break:break-word}
+.ic:focus-visible,.ic.sel{outline:none}
+.ic.sel span{background:var(--blue);text-shadow:none}
+.ic i{display:block;width:54px;height:42px;position:relative;margin-top:8px;background:var(--yellow);border:2px solid var(--ink)}
+.ic i::before{content:"";position:absolute;left:-2px;top:-10px;width:24px;height:9px;background:var(--yellow);border:2px solid var(--ink);border-bottom:0}
+.ic.doc i{width:42px;height:52px;margin-top:0;background:#fff}
+.ic.doc i::before{display:none}
+.ic.doc i::after{content:attr(data-ext);position:absolute;bottom:4px;left:0;right:0;font-family:var(--px);font-size:16px;color:var(--ink);text-shadow:none}
+.ic.app i{width:50px;height:50px;margin-top:0;background:var(--red)}
+.ic.app i::before{display:none}
+.ic.app i::after{content:"@";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--px);font-size:34px;color:#fff;text-shadow:none}
+
+/* windows */
+.win{position:absolute;background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);min-width:260px;display:flex;flex-direction:column;max-height:calc(100vh - 110px)}
+.win.opening{animation:pop .16s steps(4) both}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.win .t{background:var(--ink);color:var(--paper);padding:3px 6px 3px 10px;display:flex;align-items:center;gap:8px;font-family:var(--px);font-size:22px;line-height:1.1;cursor:grab;user-select:none;touch-action:none;flex:none}
+.win.inactive .t{background:#6d6a62}
+.win .t .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .t button{color:var(--paper);width:24px;height:22px;border:1.5px solid var(--paper);font-family:var(--px);font-size:20px;line-height:1;display:grid;place-items:center}
+.win .t button:hover{background:var(--paper);color:var(--ink)}
+.win .c{padding:16px 18px;overflow:auto}
+.win h1{font-family:var(--px);font-weight:400;font-size:62px;line-height:.95;margin:0 0 12px}
+.win h2{font-family:var(--px);font-weight:400;font-size:40px;line-height:1;margin:0 0 6px}
+.win h3{font-family:var(--px);font-weight:400;font-size:26px;margin:14px 0 4px}
+.win p+p{margin-top:10px}
+.prompt{margin-top:12px}
+.caret{display:inline-block;width:9px;height:16px;background:var(--ink);vertical-align:-3px;animation:blink 1s steps(2) infinite}
+.meta{font-size:12px;color:var(--mute);margin-bottom:10px}
+.qa{display:grid;grid-template-columns:78px 1fr;gap:8px 12px;margin:10px 0}
+.qa dt{font-family:var(--px);font-size:20px;line-height:1.1;color:var(--mute);text-transform:uppercase}
+.mark{background:var(--yellow);padding:0 3px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;padding:5px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);text-decoration:none;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.btn:hover{background:var(--yellow)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{border:1.5px solid var(--ink);padding:0 7px;font-size:12px;background:#fff}
+.note{font-size:12px;color:var(--mute);font-style:italic;margin-top:6px}
+
+/* charts */
+.chart{border:2px solid var(--ink);background:#fff;padding:12px 12px 6px;margin-top:12px}
+.chart .ttl{font-family:var(--px);font-size:20px;line-height:1;margin-bottom:8px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:130px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:0 10px;position:relative}
+.bars div{flex:1;position:relative;background:repeating-linear-gradient(-45deg,var(--ink) 0 2px,#fff 2px 6px);border:2px solid var(--ink);border-bottom:0}
+.bars div.hot{background:repeating-linear-gradient(-45deg,var(--red) 0 2px,#fff 2px 6px);border-color:var(--red)}
+.bars div.full{background:var(--ink)}
+.bars div span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-size:11px;white-space:nowrap}
+.bars .line{position:absolute;left:0;right:0;border-top:2px dashed var(--red)}
+.bars .line b{position:absolute;right:2px;top:-18px;font-size:11px;color:var(--red);font-weight:600}
+.labels{height:20px}
+.spark{width:100%;height:120px;display:block}
+
+/* specific windows */
+.photo{position:relative;height:300px;background:var(--yellow);clip-path:inset(-200px 0 0 0)}
+.photo img{position:absolute;left:50%;bottom:0;width:142%;transform:translateX(-50%);height:auto;pointer-events:none}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #999;padding:4px 0;gap:14px}
+.stat b{font-family:var(--px);font-size:28px;font-weight:400;white-space:nowrap}
+.files{width:100%;border-collapse:collapse}
+.files th{text-align:left;font-size:12px;color:var(--mute);border-bottom:2px solid var(--ink);padding:2px 8px 2px 0}
+.files td{padding:4px 8px 4px 0;border-bottom:1px dotted #aaa;vertical-align:top}
+.files tr.row{cursor:pointer}
+.files tr.row:hover td{background:var(--yellow)}
+.files td.n{font-weight:600;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{border:1.5px solid var(--ink);padding:1px 8px;background:#fff}
+.ig{display:flex;align-items:flex-end;gap:12px;height:90px;margin-top:8px}
+.ig div{flex:1;background:repeating-linear-gradient(-45deg,var(--red) 0 2px,#fff 2px 6px);border:2px solid var(--red);position:relative}
+.ig div b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-family:var(--px);font-size:20px;font-weight:400}
+.cad{display:block;width:100%;height:220px;object-fit:cover;object-position:center 20%;border:2px solid var(--ink);margin-top:12px;background:#fff}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:130px 1fr;gap:10px;padding:5px 0;border-bottom:1px dotted #aaa}
+.tl li span{color:var(--mute);font-size:12.5px}
+.tl li.now{background:var(--yellow)}
+.mail{font-family:var(--px);font-size:38px;line-height:1.1;color:var(--ink);word-break:break-all}
+
+/* taskbar */
+.task{position:fixed;left:0;right:0;bottom:0;height:40px;z-index:1000;background:#e8e4d8;border-top:2px solid var(--ink);display:flex;align-items:center;gap:6px;padding:0 8px;overflow-x:auto}
+.task .start{font-weight:600;padding:3px 10px;border:2px solid var(--ink);background:var(--yellow);box-shadow:2px 2px 0 var(--ink);white-space:nowrap}
+.task .tb{padding:3px 10px;border:2px solid var(--ink);background:#fff;font-size:12.5px;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.task .tb.on{background:var(--ink);color:var(--paper)}
+.task .clock{margin-left:auto;font-family:var(--px);font-size:22px;white-space:nowrap}
+.tmpl{display:none}
+
+/* mobile: stack windows */
+@media (max-width:1100px){
+  html,body{height:auto}
+  body{overflow:auto}
+  .desk{position:static;padding:46px 12px 60px;overflow-x:clip}
+  .icons{position:static;display:grid;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:14px}
+  .ic{width:auto;font-size:11px}
+  .ic i{transform:scale(.85)}
+  .win{position:relative!important;left:auto!important;top:auto!important;width:auto!important;max-height:none;margin:0 6px 26px 0}
+  .win .t{cursor:default}
+  .win h1{font-size:46px}
+  .photo{height:260px}
+  .photo img{width:auto;height:364px;max-width:none}
+  .task .tb{display:none}
+  .bar .hide-s,.bar a{display:none}
+  .bar button{padding:4px 7px}
+  .win.me{margin-top:96px;max-width:440px}
+  .icons{max-width:640px}
+  .ic span{font-size:11px;line-height:1.2;word-break:normal;overflow-wrap:normal}
+  .ic{overflow:visible}
+  .mail{font-size:clamp(20px,6.6vw,30px);word-break:normal}
+  .qa{grid-template-columns:1fr;gap:2px}
+  .qa dd{margin-bottom:8px}
+  .tl li{grid-template-columns:1fr;gap:0}
 }
-@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){
-  --bg:#f6f2ea; --panel:#fffcf5; --line:#ddd4c3; --fg:#1d1a14; --muted:#6b6352; --amber:#a86a06; --amber-ink:#fffcf5; color-scheme:light } }
-:root[data-theme="light"]{
-  --bg:#f6f2ea; --panel:#fffcf5; --line:#ddd4c3; --fg:#1d1a14; --muted:#6b6352; --amber:#a86a06; --amber-ink:#fffcf5; color-scheme:light }
-
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6}
-.wrap{max-width:1000px;margin:0 auto;padding-block:36px 64px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-
-.bar{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px}
-nav{display:flex;flex-wrap:wrap;gap:6px 18px}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover,nav a:focus-visible{color:var(--amber)}
-
-.hero{padding-block:52px 36px;display:grid;gap:22px}
-h1{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.88;font-size:clamp(60px,13vw,150px);margin:0;letter-spacing:-.01em}
-h1 span{color:var(--amber)}
-.role{font-family:var(--mono);font-size:14px;color:var(--fg);margin:0}
-.lede{max-width:62ch;font-size:18px;margin:0}
-.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn{font:600 14px var(--body);border:1px solid var(--amber);background:var(--amber);color:var(--amber-ink);padding:10px 16px;border-radius:2px;cursor:pointer}
-.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-#email{font-family:var(--mono);font-size:14px;user-select:all}
-
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border:1px solid var(--line);background:var(--panel)}
-.kpi{padding:18px 20px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:0}
-.kpi b{display:block;font-family:var(--display);font-weight:800;font-size:42px;line-height:1;color:var(--amber);font-variant-numeric:tabular-nums}
-.kpi p{margin:8px 0 0;font-size:14px;color:var(--muted)}
-
-section{margin-top:68px;scroll-margin-top:16px}
-.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:8px}
-h2{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:34px;margin:0;line-height:1}
-
-.entry{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 28px;padding-block:24px;border-bottom:1px solid var(--line)}
-.entry:last-child{border-bottom:0}
-.code{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
-.code em{display:block;font-style:normal;color:var(--amber);font-weight:600;font-size:13px}
-h3{font-weight:600;font-size:20px;margin:0 0 6px;text-wrap:balance}
-.entry p{margin:0 0 10px;max-width:64ch}
-.entry ul{margin:0 0 10px;padding-left:18px;max-width:64ch;display:grid;gap:4px}
-.flow{font-family:var(--mono);font-size:13px;color:var(--muted);margin:8px 0 12px;overflow-wrap:anywhere}
-.flow span{color:var(--fg)}
-.out{font-weight:600}
-.out::before{content:"→ ";color:var(--amber)}
-
-/* findings table for line balance */
-.find{display:grid;grid-template-columns:140px minmax(0,1fr);border-top:1px solid var(--line);margin:6px 0 12px;max-width:64ch}
-.find dt,.find dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.find dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:10px}
-
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{font-family:var(--mono);font-size:11px;border:1px solid var(--line);padding:3px 8px;color:var(--muted);border-radius:2px}
-
-.builds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
-.build{background:var(--bg);padding:20px}
-.build h3{font-size:17px}
-.build p{margin:0;color:var(--muted);font-size:15px}
-.status{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);margin-bottom:6px}
-
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:20px}
-.skills h4{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin:0 0 10px}
-.skills ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
-
-footer{margin-top:80px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-
-/* conveyor */
-.line-box{border:1px solid var(--line);background:var(--panel);margin-top:4px}
-.line-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 14px;border-bottom:1px solid var(--line)}
-#state{color:var(--fg)}
-#state.down{color:var(--amber)}
-#belt{display:block;width:100%;height:150px;cursor:pointer;touch-action:manipulation}
-
-/* converter demo */
-.demo{border:1px solid var(--line);background:var(--panel);margin:14px 0 12px}
-.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
-.demo-in,.demo-out{padding:14px;min-width:0}
-.demo-in{border-right:1px solid var(--line)}
-.demo label{display:block;margin-bottom:8px}
-#msg{width:100%;min-height:150px;resize:vertical;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:2px;
-  font:13px/1.55 var(--mono);padding:10px}
-#msg:focus-visible{outline:2px solid var(--amber);outline-offset:1px}
-.demo .btn{margin-top:10px;font-size:13px;padding:8px 14px}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;min-width:380px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:400}
-td.n{font-variant-numeric:tabular-nums;font-family:var(--mono)}
-.pareto{display:grid;gap:6px;margin-top:14px}
-.pbar{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;gap:8px;align-items:center;font-size:12px}
-.pbar span:first-child{font-family:var(--mono);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pbar i{display:block;height:10px;background:var(--amber);transition:width .4s ease}
-.pbar span:last-child{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-.empty{color:var(--muted);font-size:14px;margin:0}
-
-/* project filter */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chip{font:12px var(--mono);text-transform:uppercase;letter-spacing:.05em;background:transparent;color:var(--muted);
-  border:1px solid var(--line);padding:6px 12px;border-radius:2px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.chip:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-.build{transition:opacity .2s}
-.build:hover h3{color:var(--amber)}
-
-@media (max-width:640px){
-  .demo-grid{grid-template-columns:minmax(0,1fr)}
-  .demo-in{border-right:0;border-bottom:1px solid var(--line)}
-  .entry{grid-template-columns:minmax(0,1fr)}
-  .kpi{border-right:0;border-bottom:1px solid var(--line)}
-  .kpi:last-child{border-bottom:0}
-  .find{grid-template-columns:minmax(0,1fr)}
-  .find dt{border-bottom:0;padding-bottom:0}
-}
+@media (max-width:600px){.ic span{font-size:9px;letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
+</head>
+<body>
 
-<div class="wrap">
-  <div class="bar">
-    <span class="mono">Mysuru, India · Open to roles</span>
-    <nav class="mono" aria-label="Sections">
-      <a href="#work">Work</a><a href="#experience">Experience</a><a href="#builds">Projects</a><a href="#skills">Skills</a>
-    </nav>
+<header class="bar">
+  <span class="logo">■ gourav.os</span>
+  <button data-open="projects">work</button>
+  <button data-open="about">about</button>
+  <button data-open="contact">contact</button>
+  <a href="assets/Gourav_Rajhans_CV.pdf" target="_blank" rel="noopener">cv.pdf</a>
+  <span class="r"><span class="hide-s"><span class="dot"></span>open to work</span></span>
+</header>
+
+<main class="desk" id="desk">
+  <nav class="icons" aria-label="Desktop">
+    <button class="ic" data-open="downtime"><i></i><span>downtime_<wbr>dashboard</span></button>
+    <button class="ic" data-open="kpi"><i></i><span>kpi_<wbr>dashboard</span></button>
+    <button class="ic" data-open="linebal"><i></i><span>line_<wbr>balancing</span></button>
+    <button class="ic" data-open="cpr"><i></i><span>cpr_<wbr>device</span></button>
+    <button class="ic" data-open="gym"><i></i><span>gym_<wbr>app</span></button>
+    <button class="ic" data-open="visiolink"><i></i><span>visiolink</span></button>
+    <button class="ic" data-open="lpg"><i></i><span>lpg_<wbr>fridge</span></button>
+    <button class="ic" data-open="tata"><i></i><span>tata_<wbr>steel</span></button>
+    <button class="ic doc" data-open="about"><i data-ext="txt"></i><span>about_me.txt</span></button>
+    <button class="ic doc" data-open="timeline"><i data-ext="log"></i><span>timeline.log</span></button>
+    <button class="ic app" data-open="contact"><i></i><span>contact</span></button>
+    <a class="ic doc" href="assets/Gourav_Rajhans_CV.pdf" target="_blank" rel="noopener" style="text-decoration:none"><i data-ext="pdf"></i><span>cv.pdf</span></a>
+  </nav>
+</main>
+
+<footer class="task">
+  <button class="start" data-open="projects">▶ projects</button>
+  <span id="tbs" style="display:flex;gap:6px"></span>
+  <span class="clock" id="clock"></span>
+</footer>
+
+<!-- window contents (cloned into windows by the script) -->
+<div class="tmpl" aria-hidden="true">
+
+<section data-win="hello" data-title="hello.txt" data-w="600">
+  <h1>hi, I'm Gourav.<br>I turn messy plant data into decisions.</h1>
+  <p>Ops person who codes. At AB InBev's Mysore brewery I led a 13-member team across 3 packaging lines and built the dashboards the shop floor ran on. Outside work I ship apps in React Native and TypeScript. Mechanical Engineering, NIT Bhopal.</p>
+  <p class="prompt">&gt; open to Business Analyst, Ops / Supply Chain Analyst and Forward Deployed Engineer roles. any city. <span class="caret"></span></p>
+  <div class="links"><button class="btn" data-open="projects">open my work</button><button class="btn" data-open="contact">get in touch</button></div>
+</section>
+
+<section data-win="me" data-title="me.png" data-w="300" data-pad="0">
+  <div class="photo"><img src="assets/me_cutout.png?v=3" alt="Photo of Gourav in a navy cap and cream t-shirt" width="1118" height="915"></div>
+</section>
+
+<section data-win="stats" data-title="stats.exe" data-w="330">
+  <div class="stat"><span>hl brewed &amp; packed / month</span><b>130k+</b></div>
+  <div class="stat"><span>straight months</span><b>7</b></div>
+  <div class="stat"><span>line efficiency (GLY)</span><b>&gt;70%</b></div>
+  <div class="stat"><span>root-cause analyses / month</span><b>10→30+</b></div>
+  <div class="stat"><span>line balancing</span><b>+2% GLY</b></div>
+  <div class="stat"><span>shrink film used</span><b>−5%</b></div>
+</section>
+
+<section data-win="projects" data-title="C:\projects\" data-w="620">
+  <p class="meta">8 items · click one to open it</p>
+  <table class="files">
+    <tr><th>name</th><th>what</th><th>result</th></tr>
+    <tr class="row" data-open="downtime"><td class="n">📁 downtime_dashboard</td><td>WhatsApp logs → dashboard</td><td>RCAs ≤10 → 30+</td></tr>
+    <tr class="row" data-open="kpi"><td class="n">📁 kpi_dashboard</td><td>live KPIs, 3 departments</td><td>outliers flagged</td></tr>
+    <tr class="row" data-open="linebal"><td class="n">📁 line_balancing</td><td>conveyor capacity analysis</td><td>+2% GLY</td></tr>
+    <tr class="row" data-open="cpr"><td class="n">📁 cpr_device</td><td>low-cost CPR machine</td><td>₹4k vs ₹5–14 lakh</td></tr>
+    <tr class="row" data-open="gym"><td class="n">📁 gym_app</td><td>React Native + Firebase</td><td>streaks, goals</td></tr>
+    <tr class="row" data-open="visiolink"><td class="n">📁 visiolink</td><td>WebRTC video chat</td><td>live demo</td></tr>
+    <tr class="row" data-open="lpg"><td class="n">📁 lpg_fridge</td><td>fridge with no compressor</td><td>27°C → 8.5°C</td></tr>
+    <tr class="row" data-open="tata"><td class="n">📁 tata_steel</td><td>failure analysis</td><td>fixes + costs</td></tr>
+  </table>
+</section>
+
+<section data-win="downtime" data-title="downtime_dashboard" data-w="560">
+  <h2>Downtime dashboard</h2>
+  <p class="meta">AB InBev · Assistant Manager, Supply · 2026 · used on the shop floor</p>
+  <dl class="qa">
+    <dt>problem</dt><dd>Breakdowns were reported as free-text WhatsApp messages, so nobody could see which faults kept coming back.</dd>
+    <dt>did</dt><dd>Turned the shift logs into structured data (machine, fault, duration, shift) and built a dashboard that surfaces the recurring faults.</dd>
+    <dt>result</dt><dd>Root-cause (5-Why) analyses went from at most 10 to <span class="mark">30+ a month</span>.</dd>
+  </dl>
+  <div class="chart"><div class="ttl">downtime by machine</div>
+    <div class="bars"><div class="hot" style="height:92%"><span>labeller</span></div><div style="height:58%"><span>filler</span></div><div style="height:36%"><span>conveyor</span></div><div style="height:20%"><span>packer</span></div></div><div class="labels"></div>
   </div>
+  <p class="note">chart uses dummy data · no real AB InBev data shown</p>
+  <div class="chips"><span>Excel</span><span>Microsoft 365</span><span>data cleaning</span><span>5-Why</span></div>
+</section>
 
-  <header class="hero">
-    <h1>Gourav<br><span>Rajhans</span></h1>
-    <p class="role">Business analysis · Operations · Supply chain</p>
-    <p class="lede">Mechanical engineer from MANIT Bhopal. I spent a year in brewery packaging at AB InBev, first as a Supply Excellence Trainee and then as an Assistant Manager running shifts on the RGB, can and keg lines. Most of my work was figuring out why the line stopped and making that data usable. I'm looking for analyst roles in operations, supply chain or consulting.</p>
-    <div class="cta">
-      <button class="btn" id="copy" type="button">Copy email</button>
-      <span id="email">kbgaurav004@gmail.com</span>
-    </div>
-  </header>
-
-  <div class="kpis" aria-label="Key numbers">
-    <div class="kpi"><b>130k+ hl</b><p>Packaged every month, Mar–Sep 2026</p></div>
-    <div class="kpi"><b>10 → 30+</b><p>Monthly 5-Why analyses after the downtime tracker went live</p></div>
-    <div class="kpi"><b>0 → 60k</b><p>Followers grown organically on a social page in 9 months</p></div>
+<section data-win="kpi" data-title="kpi_dashboard" data-w="560">
+  <h2>Live KPI dashboard</h2>
+  <p class="meta">AB InBev · Assistant Manager, Supply · 2025 – 2026</p>
+  <dl class="qa">
+    <dt>problem</dt><dd>KPIs were tracked by hand in Excel, across workbooks that were each structured differently.</dd>
+    <dt>did</dt><dd>Cleaned and merged 3 workbooks into a live, automated KPI dashboard in Microsoft 365 covering <span class="mark">3 departments</span> (Filtration, Brewhouse, Cellar), with outlier detection to flag anomalies.</dd>
+    <dt>also</dt><dd>A KPI/PI tracker where operators set their own dynamic PIs, a spare-parts tracker, SAP S/4HANA inventory reconciliation, production vs plan by SKU to flag shortfalls early, and daily material tracking that cut shrink-film use by <span class="mark">~5%</span>.</dd>
+  </dl>
+  <div class="chart"><div class="ttl">efficiency · last 14 shifts</div>
+    <svg class="spark" viewBox="0 0 400 120" preserveAspectRatio="none"><line x1="0" y1="34" x2="400" y2="34" stroke="#d9452f" stroke-width="2" stroke-dasharray="6 5"/><polyline fill="none" stroke="#111" stroke-width="3" points="0,90 30,82 60,86 90,72 120,76 150,64 180,110 210,58 240,54 270,48 300,52 330,42 360,38 400,32"/><rect x="172" y="102" width="16" height="16" fill="none" stroke="#d9452f" stroke-width="2"/><text x="196" y="114" font-size="13" fill="#d9452f" font-family="IBM Plex Mono">outlier</text></svg>
   </div>
+  <p class="note">chart uses dummy data</p>
+  <div class="chips"><span>Microsoft 365</span><span>SAP S/4HANA</span><span>KPI design</span><span>anomaly detection</span></div>
+</section>
 
-  <div class="line-box" style="margin-top:28px">
-    <div class="line-head">
-      <span class="mono">RGB line · tap a machine to stop it</span>
-      <span class="mono" id="state" aria-live="polite">Running</span>
-    </div>
-    <canvas id="belt" role="img" aria-label="Animated bottling line. Tap a machine to stop it and watch bottles queue up behind it."></canvas>
+<section data-win="linebal" data-title="line_balancing" data-w="540">
+  <h2>Line balancing</h2>
+  <p class="meta">AB InBev · Supply Excellence Trainee · Jul – Nov 2025</p>
+  <dl class="qa">
+    <dt>did</dt><dd>Ran a line-balancing analysis on conveyor capacity data and pinpointed the process bottlenecks.</dd>
+    <dt>result</dt><dd>Identified a <span class="mark">2% GLY gain</span> (line efficiency).</dd>
+    <dt>also</dt><dd>Handled packaging shifts independently and trained in SAP S/4HANA for inventory and stock movements.</dd>
+  </dl>
+  <div class="chart"><div class="ttl">station capacity vs line target</div>
+    <div class="bars"><span class="line" style="bottom:70%"><b>line target</b></span><div style="height:84%"><span>depal</span></div><div style="height:80%"><span>filler</span></div><div class="hot" style="height:55%"><span>labeller</span></div><div style="height:76%"><span>packer</span></div><div style="height:90%"><span>pallet</span></div></div><div class="labels"></div>
   </div>
+  <p class="note">stations are illustrative</p>
+</section>
 
-  <section id="work">
-    <div class="sec-h"><h2>Work</h2><span class="mono">AB InBev</span></div>
+<section data-win="cpr" data-title="cpr_device" data-w="580">
+  <h2>A CPR machine for under ₹4,000</h2>
+  <p class="meta">MANIT · team of 5 · 2024 · pitched for a BIRAC grant</p>
+  <dl class="qa">
+    <dt>problem</dt><dd>Imported automated CPR devices cost ₹5–14 lakh.</dd>
+    <dt>built</dt><dd>Geared DC motor + crank-slider for 2-inch compressions at ~100/min, STM32 control with 3 modes (continuous, 30:2, pause). Tested on a CPR dummy in front of AIIMS Bhopal doctors.</dd>
+    <dt>business</dt><dd>Interviewed ~12 doctors, paramedics and professors, and wrote the business case: market sizing, competition, revenue model.</dd>
+  </dl>
+  <img class="cad" src="assets/cpr_cad.jpg" alt="CAD model of the CPR device" loading="lazy">
+  <div class="links"><a class="btn" href="assets/CPR_Device_CAD_Model.pdf" target="_blank" rel="noopener">CAD drawings.pdf</a><a class="btn" href="assets/CPR_Device_BIRAC_Business_Case.pdf" target="_blank" rel="noopener">business_case.pdf</a></div>
+</section>
 
-    <article class="entry">
-      <div class="code"><em>RGB line</em>Trainee project<br>2025</div>
-      <div>
-        <h3>RGB line balance study</h3>
-        <p>The line's output depends on how machine speeds, conveyor accumulation and downstream capacity interact. I audited equipment and conveyors from the wet end through to the case packer, recorded machine speeds and accumulation, and used Pareto charts to sort the recurring losses.</p>
-        <dl class="find">
-          <dt>Conveyor space</dt><dd>The dry end is meant to run with about 50% free conveyor, but the gap between labeller and case packer was too short to hold that.</dd>
-          <dt>Top sealer</dt><dd>Speed was capped by the bottom-taper carton-locking step.</dd>
-          <dt>Repeat losses</dt><dd>Crown changeovers, bottle falls and combiner jams.</dd>
-        </dl>
-        <div class="tags"><span class="tag">Process mapping</span><span class="tag">Pareto</span><span class="tag">Bottleneck analysis</span></div>
-      </div>
-    </article>
+<section data-win="gym" data-title="gym_app" data-w="520">
+  <h2>Gym management app</h2>
+  <p class="meta">personal project · Dec 2025 – Jan 2026</p>
+  <dl class="qa">
+    <dt>what</dt><dd>Gym members join with a code and log weight and workouts.</dd>
+    <dt>built</dt><dd>Progress analytics: weekly goals, workout streaks, days since last workout and weight-trend charts. Auth and data in Firebase / Firestore.</dd>
+  </dl>
+  <div class="chips"><span>React Native</span><span>Expo</span><span>TypeScript</span><span>Firebase</span></div>
+  <div class="links"><a class="btn" href="https://github.com/kbgouravrajhans/Gym-MVP" target="_blank" rel="noopener">view code ↗</a></div>
+</section>
 
-    <article class="entry">
-      <div class="code"><em>RGB line</em>Downtime data<br>2026</div>
-      <div>
-        <h3>Downtime converter</h3>
-        <p>Stoppages were reported shift by shift as free-text WhatsApp messages, which made them impossible to trend. I set up a tool that turns those messages into structured rows in the downtime report: machine, duration, cause, action.</p>
-        <div class="flow"><span>WhatsApp shift message</span> → parser → <span>downtime report</span> → Pareto / 5-Why</div>
-        <div class="demo">
-          <div class="demo-grid">
-            <div class="demo-in">
-              <label class="mono" for="msg">Try it · shift message</label>
-              <textarea id="msg" spellcheck="false">10:20-10:35 labeller jam, cleared label pickup
-11:05-11:12 filler empty bottles at infeed, waited for washer
-12:40-13:10 combiner jam, removed fallen bottles
-14:02-14:09 labeller glue roller, cleaned
-15:30-15:58 case packer gripper fault, changed solenoid</textarea>
-              <button class="btn" id="run" type="button">Convert</button>
-            </div>
-            <div class="demo-out">
-              <span class="mono">Report rows</span>
-              <div class="tbl" id="rows"></div>
-              <div class="pareto" id="pareto"></div>
-            </div>
-          </div>
-        </div>
-        <p class="out">5-Why analyses went from at most 10 a month to 30+, and repeat faults started feeding maintenance and spares planning.</p>
-        <div class="tags"><span class="tag">Built with AI tools</span><span class="tag">Excel</span><span class="tag">Root-cause analysis</span></div>
-      </div>
-    </article>
+<section data-win="visiolink" data-title="visiolink" data-w="520">
+  <h2>Visiolink</h2>
+  <p class="meta">personal project · Sep 2024</p>
+  <dl class="qa">
+    <dt>what</dt><dd>Random 1:1 video chat.</dd>
+    <dt>how</dt><dd>A Socket.io signalling server queues people and pairs them into rooms; then the two browsers connect peer-to-peer over WebRTC.</dd>
+    <dt>shipped</dt><dd>Backend containerised with Docker on Back4App, frontend on Vercel.</dd>
+  </dl>
+  <div class="chips"><span>TypeScript</span><span>React</span><span>WebRTC</span><span>Socket.io</span><span>Docker</span></div>
+  <div class="links"><a class="btn" href="https://visiolink.vercel.app" target="_blank" rel="noopener">try it live ↗</a><a class="btn" href="https://github.com/kbgouravrajhans/visiolink" target="_blank" rel="noopener">view code ↗</a></div>
+</section>
 
-    <article class="entry">
-      <div class="code"><em>Brewery</em>Handover<br>2026</div>
-      <div>
-        <h3>Shift performance dashboard</h3>
-        <p>A live, shift-wise KPI view for filtration, brewhouse and cellar, built as a handover deliverable. There was no Power BI Pro and no server to host anything, so it runs as a self-contained page inside Microsoft 365.</p>
-        <div class="tags"><span class="tag">KPI design</span><span class="tag">Microsoft 365</span></div>
-      </div>
-    </article>
+<section data-win="lpg" data-title="lpg_fridge" data-w="520">
+  <h2>A fridge with no compressor</h2>
+  <p class="meta">final-year project · team of 5 · May 2025</p>
+  <dl class="qa">
+    <dt>idea</dt><dd>Cool a chamber with expanding LPG, then send the same gas on to the stove for cooking.</dd>
+    <dt>tested</dt><dd>5 logged trials: <span class="mark">27°C → 8.5°C in 60 minutes</span> on ~0.218 kg of LPG per 10 minutes.</dd>
+    <dt>analysed</dt><dd>Energy utilisation factor ~0.71, ~₹0.29 per kJ of cooling; compared against compressor fridges; added a gas-leak sensor.</dd>
+  </dl>
+</section>
 
-    <article class="entry">
-      <div class="code"><em>Packaging</em>Materials</div>
-      <div>
-        <h3>Spares tracker and SAP reconciliation</h3>
-        <p>Built an offline master list of RGB line spares so the team could check stock against each machine. Separately, reconciled packaging material consumption in SAP across multiple SKUs (movement types 101/102/261/262) and traced orphan consumption.</p>
-        <div class="tags"><span class="tag">SAP</span><span class="tag">Inventory</span></div>
-      </div>
-    </article>
-  </section>
+<section data-win="tata" data-title="tata_steel" data-w="520">
+  <h2>Why the quenching car kept failing</h2>
+  <p class="meta">Tata Steel, Jamshedpur · Vocational Trainee · May – Jun 2023</p>
+  <dl class="qa">
+    <dt>did</dt><dd>Failure and root-cause analysis of the wet quenching car in Coke Oven Batteries 10 &amp; 11: liners, bolts, auto coupler and car body.</dd>
+    <dt>fixes</dt><dd>Stainless-steel liners (Grade 310 / 253MA) and bolts (309/309S) with a cost comparison, Indian suppliers for the auto coupler, and high-heat coatings for the body.</dd>
+  </dl>
+  <div class="chips"><span>failure analysis</span><span>material selection</span><span>vendor evaluation</span></div>
+</section>
 
-  <section id="experience">
-    <div class="sec-h"><h2>Experience</h2></div>
-    <article class="entry">
-      <div class="code"><em>Dec 2025 – Sep 2026</em>AB InBev India</div>
-      <div>
-        <h3>Assistant Manager, Packaging</h3>
-        <ul>
-          <li>Ran shifts across the RGB, can and keg lines, owning output, downtime and handovers.</li>
-          <li>Worked through filler, labeller, conveyor and material-availability stoppages with maintenance, quality and stores.</li>
-          <li>Handled the logistics pillar from the packaging side and tracked material-related delays.</li>
-        </ul>
-      </div>
-    </article>
-    <article class="entry">
-      <div class="code"><em>Jul – Nov 2025</em>AB InBev India</div>
-      <div>
-        <h3>Supply Excellence Trainee</h3>
-        <ul>
-          <li>Ran the RGB line balance study above.</li>
-          <li>Worked with process maps, KPI mapping and packaging-material loss records.</li>
-          <li>Learned SAP and covered shifts.</li>
-        </ul>
-      </div>
-    </article>
-  </section>
+<section data-win="about" data-title="about_me.txt" data-w="560">
+  <h2>About me</h2>
+  <p>I went from Mechanical Engineering at NIT Bhopal straight onto the brewery floor at AB InBev in Mysore. The job was running packaging lines. What I ended up doing was fixing how the plant used its data: logs nobody could search, Excel sheets that disagreed, shortfalls spotted too late.</p>
+  <p>Outside work I build software, mostly React Native and TypeScript. In September 2026 I left AB InBev to move into startups, and I'm exploring startup ideas in manufacturing, data and AI.</p>
+  <h3>toolbox</h3>
+  <div class="tools"><span>SQL</span><span>Python</span><span>Excel</span><span>Power BI</span><span>SAP S/4HANA</span><span>Microsoft 365</span><span>TypeScript</span><span>React / React Native</span><span>Firebase</span><span>Docker</span><span>KPI dashboards</span><span>root cause analysis</span><span>line balancing</span></div>
+  <h3>studied</h3>
+  <p>B.Tech, Mechanical · NIT Bhopal (MANIT) · 2021–25 · 7.76 CGPA. Industrial Engineering &amp; OR, Supply Chain Management, Data Structures &amp; Algorithms.</p>
+  <h3>before all this</h3>
+  <p>Before college I grew 3 Instagram pages from zero to ~95k followers combined.</p>
+  <div class="ig" style="margin-top:26px"><div style="height:18%"><b>10k</b></div><div style="height:55%"><b>30k</b></div><div style="height:100%"><b>55k</b></div></div>
+</section>
 
-  <section id="builds">
-    <div class="sec-h"><h2>Projects</h2><span class="mono">outside work</span></div>
-    <div class="chips" role="group" aria-label="Filter projects">
-      <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-      <button class="chip" type="button" data-f="prog" aria-pressed="false">In progress</button>
-      <button class="chip" type="button" data-f="built" aria-pressed="false">Built</button>
-      <button class="chip" type="button" data-f="learn" aria-pressed="false">Learning</button>
-    </div>
-    <div class="builds">
-      <div class="build" data-k="prog"><div class="status">In progress</div><h3>Kaapi Counter</h3><p>QR table ordering for cafes, with a review prompt on the same link after the bill. Talking to cafes in Mysuru.</p></div>
-      <div class="build" data-k="prog"><div class="status">In progress</div><h3>Platebook</h3><p>A food diary for logging cafe visits and rating individual dishes. Firebase.</p></div>
-      <div class="build" data-k="built"><div class="status">Built</div><h3>Manga panel translator</h3><p>Translates comic panels using a vision model.</p></div>
-      <div class="build" data-k="learn"><div class="status">Learning project</div><h3>ShareStream</h3><p>File-sharing app on the MERN stack.</p></div>
-      <div class="build" data-k="learn"><div class="status">Learning project</div><h3>Real-time bus tracker</h3><p>Live bus positions on a map.</p></div>
-      <div class="build" data-k="learn"><div class="status">Learning project</div><h3>URL shortener, article summarizer</h3><p>Small full-stack and frontend builds.</p></div>
-    </div>
-  </section>
+<section data-win="timeline" data-title="timeline.log" data-w="560">
+  <ul class="tl">
+    <li class="now"><span>Sep 2026 →</span>moving into startups · open to BA, Ops, SC Analyst, FDE roles</li>
+    <li><span>Dec 25 – Sep 26</span>Assistant Manager, Supply · AB InBev</li>
+    <li><span>Dec 25 – Jan 26</span>gym app</li>
+    <li><span>Jul – Nov 2025</span>Supply Excellence Trainee · AB InBev</li>
+    <li><span>May 2025</span>graduated, NIT Bhopal</li>
+    <li><span>Sep 2024</span>Visiolink</li>
+    <li><span>2024</span>CPR device, BIRAC pitch</li>
+    <li><span>May – Jun 2023</span>Vocational Trainee · Tata Steel</li>
+    <li><span>2020 – 21</span>Instagram pages, 0 → ~95k</li>
+  </ul>
+</section>
 
-  <section id="skills">
-    <div class="sec-h"><h2>Skills</h2></div>
-    <div class="skills">
-      <div><h4>Analysis</h4><ul><li>Root-cause and 5-Why</li><li>Pareto and bottleneck analysis</li><li>Process and KPI mapping</li><li>Line balancing</li></ul></div>
-      <div><h4>Tools</h4><ul><li>Excel</li><li>SAP (MM)</li><li>SQL, Python</li><li>React, Node, Firebase</li></ul></div>
-      <div><h4>Shop floor</h4><ul><li>Krones fillers, labellers, case packers</li><li>Sensors and pneumatics</li><li>CIP</li><li>SOPs and SDCA routines</li></ul></div>
-      <div><h4>Education</h4><ul><li>B.Tech, Mechanical Engineering</li><li>MANIT Bhopal, 2021–2025</li><li>CGPA 7.76</li></ul></div>
-    </div>
-  </section>
+<section data-win="contact" data-title="contact" data-w="480">
+  <h2>Got a messy operation?</h2>
+  <p>I'm happiest where the data is a mess and the floor is real.</p>
+  <p style="margin-top:12px"><a class="mail" href="mailto:kbgaurav004@gmail.com">kbgaurav004@gmail.com</a></p>
+  <div class="links"><a class="btn" href="https://www.linkedin.com/in/kbgouravrajhans" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/kbgouravrajhans" target="_blank" rel="noopener">GitHub ↗</a><a class="btn" href="assets/Gourav_Rajhans_CV.pdf" target="_blank" rel="noopener">cv.pdf ↗</a></div>
+</section>
 
-  <footer>
-    <span class="mono">Gourav Rajhans · kbgaurav004@gmail.com</span>
-    <span class="mono">Bengaluru · Delhi NCR · Mumbai · Pune · Hyderabad · Remote</span>
-  </footer>
 </div>
 
 <script>
-document.getElementById('copy').addEventListener('click',function(){
-  var b=this,el=document.getElementById('email');
-  function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected';}
-  try{navigator.clipboard.writeText(el.textContent).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy email'},1800)},sel)}catch(e){sel()}
-});
+(() => {
+  const desk = document.getElementById('desk'), tbs = document.getElementById('tbs');
+  const mobile = () => matchMedia('(max-width:1100px)').matches;
+  const wins = {}; let z = 10, cascade = 0;
 
-/* ---------- project filter ---------- */
-document.querySelectorAll('.chip').forEach(function(c){
-  c.addEventListener('click',function(){
-    var f=c.dataset.f;
-    document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
-    document.querySelectorAll('.build').forEach(function(b){b.hidden=!(f==='all'||b.dataset.k===f)});
-  });
-});
+  const focus = w => {
+    Object.values(wins).forEach(o => { o.el.classList.toggle('inactive', o.el !== w); o.tb.classList.toggle('on', o.el === w && !o.el.hidden); });
+    w.style.zIndex = ++z;
+  };
 
-/* ---------- downtime converter demo ---------- */
-(function(){
-  var MACHINES=['case packer','check weigher','top sealer','pasteuriser','pasteurizer','labeller','labeler','combiner','crowner','washer','filler','conveyor','unpacker','packer'];
-  function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
-  function mins(a,b){var x=a.split(/[:.]/),y=b.split(/[:.]/);var d=(+y[0]*60+ +y[1])-(+x[0]*60+ +x[1]);return d<0?d+1440:d}
-  function parse(text){
-    var out=[];
-    text.split(/\n+/).forEach(function(line){
-      line=line.trim(); if(!line) return;
-      var m=line.match(/(\d{1,2}[:.]\d{2})\s*(?:-|–|to)\s*(\d{1,2}[:.]\d{2})/i);
-      var dur=null,from='',to='',rest=line;
-      if(m){from=m[1].replace('.',':');to=m[2].replace('.',':');dur=mins(from,to);rest=line.replace(m[0],'')}
-      else{var d=line.match(/(\d+)\s*(?:min|mins|minutes|m)\b/i);if(d){dur=+d[1];rest=line.replace(d[0],'')}}
-      var low=rest.toLowerCase(),mach='Other';
-      for(var i=0;i<MACHINES.length;i++){if(low.indexOf(MACHINES[i])>-1){mach=MACHINES[i];break}}
-      if(mach==='labeler')mach='labeller'; if(mach==='pasteurizer')mach='pasteuriser';
-      var parts=rest.replace(/^[\s\-:|,]+/,'').split(/[,;|]/);
-      var cause=(parts[0]||'').replace(new RegExp(mach,'i'),'').trim();
-      var action=parts.slice(1).join(', ').trim();
-      if(dur===null) return;
-      out.push({from:from,to:to,dur:dur,mach:mach==='Other'?'Other':cap(mach),cause:cause?cap(cause):'—',action:action?cap(action):'—'});
+  const place = (id, w) => {
+    const W = innerWidth, H = innerHeight - 74, m = Math.max(40, W * .05);
+    // keep hello clear of the right-hand column (me + stats) at every desktop width
+    if (id === 'hello') w.style.width = Math.max(380, Math.min(600, W - 330 - m - 24 - 270)) + 'px';
+    const ww = w.offsetWidth;
+    const fixed = {
+      hello: [270, 40],
+      me:    [W - ww - m - 20, 24],
+      stats: [W - ww - m, Math.min(400, H - 260)]
+    }[id];
+    let x, y;
+    if (fixed) [x, y] = fixed;
+    else { x = Math.min(W - ww - 20, 300 + cascade * 34); y = 40 + cascade * 30; cascade = (cascade + 1) % 7; }
+    w.style.left = Math.max(262, x) + 'px'; w.style.top = Math.max(8, y) + 'px';
+  };
+
+  const drag = (w, handle) => {
+    handle.addEventListener('pointerdown', e => {
+      if (mobile() || e.target.closest('button')) return;
+      focus(w); handle.setPointerCapture(e.pointerId); handle.style.cursor = 'grabbing';
+      const sx = e.clientX - w.offsetLeft, sy = e.clientY - w.offsetTop;
+      const move = ev => {
+        w.style.left = Math.min(innerWidth - 80, Math.max(-w.offsetWidth + 120, ev.clientX - sx)) + 'px';
+        w.style.top = Math.min(innerHeight - 120, Math.max(0, ev.clientY - sy)) + 'px';
+      };
+      const up = () => { handle.style.cursor = ''; handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); };
+      handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up);
     });
-    return out;
-  }
-  function render(){
-    var rows=parse(document.getElementById('msg').value);
-    var R=document.getElementById('rows'),P=document.getElementById('pareto');
-    if(!rows.length){R.innerHTML='<p class="empty">No stoppages found. Each line needs a time range like 10:20-10:35 or a duration like 15 min.</p>';P.innerHTML='';return}
-    var h='<table><thead><tr><th>Time</th><th>Min</th><th>Machine</th><th>Cause</th><th>Action</th></tr></thead><tbody>';
-    rows.forEach(function(r){h+='<tr><td class="n">'+esc(r.from?r.from+'–'+r.to:'—')+'</td><td class="n">'+r.dur+'</td><td>'+esc(r.mach)+'</td><td>'+esc(r.cause)+'</td><td>'+esc(r.action)+'</td></tr>'});
-    R.innerHTML=h+'</tbody></table>';
-    var tot={},sum=0;rows.forEach(function(r){tot[r.mach]=(tot[r.mach]||0)+r.dur;sum+=r.dur});
-    var arr=Object.keys(tot).map(function(k){return[k,tot[k]]}).sort(function(a,b){return b[1]-a[1]});
-    var max=arr[0][1];
-    P.innerHTML='<span class="mono">Pareto · '+sum+' min total</span>'+arr.map(function(a){
-      return '<div class="pbar"><span>'+esc(a[0])+'</span><i style="width:'+(a[1]/max*100)+'%"></i><span>'+a[1]+'m</span></div>'}).join('');
-  }
-  document.getElementById('run').addEventListener('click',render);
-  render();
-})();
+  };
 
-/* ---------- conveyor ---------- */
-(function(){
-  var cv=document.getElementById('belt'),ctx=cv.getContext('2d'),st=document.getElementById('state');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var names=['Filler','Labeller','Case packer'],stations=[],W=0,H=150,dpr=1,col={};
-  var bottles=[],SP=16,speed=60,downSec=0,last=0,frame=0;
-  function colors(){var cs=getComputedStyle(document.documentElement);['--fg','--muted','--line','--amber','--bg','--panel'].forEach(function(k){col[k]=cs.getPropertyValue(k).trim()})}
-  function size(){
-    dpr=window.devicePixelRatio||1;W=cv.clientWidth;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    var jam=stations.map(function(s){return s.jam});
-    stations=names.map(function(n,i){return{name:n,x:W*(0.22+i*0.28),jam:!!jam[i]}});
-    if(!bottles.length){for(var x=W-10;x>-SP;x-=SP)bottles.push(x)}
-  }
-  function step(dt){
-    var pre=null;
-    for(var i=0;i<bottles.length;i++){ // bottles sorted by x descending
-      var x=bottles[i],lim=x+speed*dt;
-      if(pre!==null)lim=Math.min(lim,pre-SP);
-      stations.forEach(function(s){if(s.jam&&x<=s.x-12)lim=Math.min(lim,s.x-12)});
-      bottles[i]=Math.max(x,lim);pre=bottles[i];
+  const open = (id, quiet) => {
+    if (wins[id]) {
+      const o = wins[id]; o.el.hidden = false; focus(o.el);
+      if (mobile() && !quiet) { desk.querySelector('.icons').after(o.el); o.el.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+      return;
     }
-    bottles=bottles.filter(function(x){return x<W+10});
-    var lastX=bottles.length?bottles[bottles.length-1]:W;
-    if(lastX>-SP+SP)bottles.push(Math.min(lastX-SP,-4));
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    var by=96;
-    ctx.fillStyle=col['--line'];ctx.fillRect(0,by+12,W,4);
-    for(var t=(performance.now()/20)%18;t<W;t+=18){ctx.fillRect(t,by+18,8,2)}
-    bottles.forEach(function(x){
-      ctx.fillStyle=col['--amber'];
-      ctx.fillRect(x-4,by-14,8,26);ctx.fillRect(x-2,by-22,4,8);
-    });
-    ctx.font='11px "JetBrains Mono", monospace';ctx.textAlign='center';
-    stations.forEach(function(s){
-      ctx.fillStyle=col['--panel'];ctx.strokeStyle=s.jam?col['--amber']:col['--muted'];ctx.lineWidth=s.jam?2:1;
-      ctx.fillRect(s.x-34,by-56,68,40);ctx.strokeRect(s.x-34,by-56,68,40);
-      ctx.fillStyle=s.jam?col['--amber']:col['--fg'];
-      ctx.fillText(s.name.toUpperCase(),s.x,by-70);
-      ctx.fillText(s.jam?'STOPPED':'RUN',s.x,by-31);
-    });
-  }
-  function status(){
-    var j=stations.filter(function(s){return s.jam});
-    if(!j.length){st.textContent='Running';st.className='mono';return}
-    var q=0;j.forEach(function(s){bottles.forEach(function(x){if(x<s.x&&x>s.x-200)q++})});
-    var m=Math.floor(downSec/60),sec=Math.floor(downSec%60);
-    st.textContent=j.map(function(s){return s.name}).join(' + ')+' down · '+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
-    st.className='mono down';
-  }
-  function loop(ts){
-    var dt=last?Math.min((ts-last)/1000,0.05):0;last=ts;
-    if(frame++%30===0)colors();
-    step(dt);
-    if(stations.some(function(s){return s.jam}))downSec+=dt;
-    draw();if(frame%10===0)status();
-    requestAnimationFrame(loop);
-  }
-  cv.addEventListener('click',function(e){
-    var r=cv.getBoundingClientRect(),x=e.clientX-r.left,best=null,d=1e9;
-    stations.forEach(function(s){var dd=Math.abs(s.x-x);if(dd<d){d=dd;best=s}});
-    if(best&&d<W*0.14){best.jam=!best.jam;if(!stations.some(function(s){return s.jam}))downSec=0;status();if(reduce)draw()}
+    const src = document.querySelector(`.tmpl [data-win="${id}"]`); if (!src) return;
+    const w = document.createElement('section');
+    w.className = 'win' + (quiet ? '' : ' opening'); w.setAttribute('aria-label', src.dataset.title);
+    w.style.width = (src.dataset.w || 520) + 'px';
+    w.innerHTML = `<div class="t"><span class="nm">${src.dataset.title}</span><button aria-label="minimise" data-act="min">_</button><button aria-label="close" data-act="close">x</button></div><div class="c"${src.dataset.pad === '0' ? ' style="padding:0;overflow:visible"' : ''}>${src.innerHTML}</div>`;
+    if (mobile() && !quiet) desk.querySelector('.icons').after(w); else desk.appendChild(w);
+    const tb = document.createElement('button'); tb.className = 'tb'; tb.textContent = src.dataset.title; tbs.appendChild(tb);
+    wins[id] = {el: w, tb};
+    if (!mobile()) place(id, w);
+    if (id === 'me') { w.querySelector('.c').style.overflow = 'visible'; w.classList.add('me'); }
+    drag(w, w.querySelector('.t'));
+    w.addEventListener('pointerdown', () => focus(w));
+    w.querySelector('[data-act=close]').onclick = () => { w.remove(); tb.remove(); delete wins[id]; };
+    w.querySelector('[data-act=min]').onclick = () => { w.hidden = true; tb.classList.remove('on'); };
+    tb.onclick = () => { if (w.hidden || w.classList.contains('inactive')) { w.hidden = false; focus(w); } else { w.hidden = true; tb.classList.remove('on'); } };
+    focus(w);
+    if (mobile() && !quiet) w.scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+
+  // icons: single click selects, double click opens; touch / keyboard opens on click
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open]'); if (!t) return;
+    if (t.classList.contains('ic') && !mobile() && e.detail === 1 && matchMedia('(pointer:fine)').matches) {
+      document.querySelectorAll('.ic.sel').forEach(i => i.classList.remove('sel')); t.classList.add('sel');
+      clearTimeout(t._t); t._t = setTimeout(() => {}, 0); return;
+    }
+    open(t.dataset.open);
   });
-  colors();size();
-  addEventListener('resize',function(){size();draw()});
-  if(reduce){draw()}else{requestAnimationFrame(loop)}
+  document.addEventListener('dblclick', e => { const t = e.target.closest('.ic[data-open]'); if (t) open(t.dataset.open); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { const t = document.activeElement.closest && document.activeElement.closest('.ic[data-open]'); if (t) { e.preventDefault(); open(t.dataset.open); } }
+    if (e.key === 'Escape') { const top = Object.values(wins).filter(o => !o.el.hidden).sort((a, b) => b.el.style.zIndex - a.el.style.zIndex)[0]; if (top) top.el.querySelector('[data-act=close]').click(); }
+  });
+
+  // boot: open the welcome windows
+  (mobile() ? ['hello', 'me', 'stats', 'projects'] : ['me', 'stats', 'hello']).forEach(id => open(id, true));
+
+  // clock
+  const clock = document.getElementById('clock');
+  const tick = () => { const d = new Date(); clock.textContent = d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'}); };
+  tick(); setInterval(tick, 15000);
 })();
 </script>
-
-</body></html>
+</body>
+</html>
